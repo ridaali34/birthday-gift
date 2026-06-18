@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday! 🎉</title>
+    <title>Happy Birthday!</title>
     <style>
         :root {
             --bg-color: #f7f9fc;
@@ -11,7 +11,6 @@
             --text-color: #4a4a4a;
             --accent-pink: #ffb7b2;
             --dark-pink: #ff8b94;
-            --purple: #6c5ce7;
         }
 
         * {
@@ -22,31 +21,13 @@
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: var(--bg-color);
             color: var(--text-color);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
-            overflow: hidden;
-        }
-
-        /* Confetti */
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background: #ffb703;
-            pointer-events: none;
-            animation: confetti-fall 3s ease-in-out forwards;
-        }
-
-        @keyframes confetti-fall {
-            to {
-                transform: translateY(100vh) rotate(720deg);
-                opacity: 0;
-            }
         }
 
         /* Laptop browser frame simulator */
@@ -56,7 +37,7 @@
             max-width: 800px;
             height: 550px;
             border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             border: 1px solid #e1e8ed;
             overflow: hidden;
             display: flex;
@@ -93,16 +74,10 @@
             display: none;
             padding: 40px;
             position: relative;
-            animation: fadeIn 0.4s ease-in-out;
         }
 
         .screen.active {
             display: flex;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
         }
 
         /* --- SCREEN 1: PASSCODE --- */
@@ -121,20 +96,24 @@
             text-align: center;
         }
 
+        /* Temporary structural drawing placeholder for Snoopy */
         .snoopy-placeholder {
             width: 150px;
-            height: 150px;
+            height: 180px;
+            background: #f0f0f0;
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            border: 2px solid #ccc;
             margin-bottom: 15px;
-            font-size: 120px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: bounce 2s infinite;
         }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+        .snoopy-placeholder::after {
+            content: "✨ Insert Cute Art Here ✨";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            color: #888;
+            width: 80%;
         }
 
         .keypad-side {
@@ -161,12 +140,6 @@
             font-weight: bold;
             color: var(--dark-pink);
             background: #fff5f5;
-            transition: transform 0.2s;
-        }
-
-        .slot.filled {
-            transform: scale(1.1);
-            background: #ffe0e6;
         }
 
         .keypad {
@@ -189,16 +162,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
         }
 
         .key:hover {
             background: var(--dark-pink);
-            transform: scale(1.08);
+            transform: scale(1.05);
         }
 
         .key:active {
-            transform: scale(0.93);
+            transform: scale(0.95);
         }
 
         /* --- SCREEN 2: CAKE --- */
@@ -208,19 +181,6 @@
             justify-content: center;
             gap: 30px;
             text-align: center;
-        }
-
-        .cake-title {
-            font-size: 28px;
-            color: var(--purple);
-            font-weight: 700;
-            margin-bottom: 10px;
-            animation: slideDown 0.5s ease-out;
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
         }
 
         .cake-container {
@@ -237,11 +197,10 @@
         .cake-layer {
             width: 160px;
             height: 70px;
-            background: linear-gradient(to bottom, #ffccd5, #ffb3c1);
+            background: #ffccd5;
             border-radius: 15px 15px 5px 5px;
             position: relative;
-            border: 3px solid #ff8ba3;
-            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.3);
+            border: 3px solid #ffb3c1;
         }
         .cake-layer::before {
             content: '';
@@ -278,10 +237,6 @@
             animation: flicker 0.6s infinite alternate;
         }
 
-        .flame.blown {
-            display: none !important;
-        }
-
         @keyframes flicker {
             0% { transform: scale(1); }
             100% { transform: scale(1.1) skewX(2deg); }
@@ -296,18 +251,14 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.2s;
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
             background: #ff7582;
-        }
-
-        .btn:active {
-            transform: translateY(0);
         }
 
         /* --- SCREEN 3: MENU / SELECTION --- */
@@ -320,15 +271,13 @@
 
         .menu-title {
             font-size: 24px;
-            color: var(--purple);
+            color: #6c5ce7;
             font-weight: 600;
         }
 
         .gift-grid {
             display: flex;
             gap: 45px;
-            flex-wrap: wrap;
-            justify-content: center;
         }
 
         .gift-item {
@@ -337,30 +286,23 @@
             align-items: center;
             gap: 15px;
             cursor: pointer;
-            transition: transform 0.3s;
+            transition: transform 0.2s;
         }
 
         .gift-item:hover {
-            transform: scale(1.12);
+            transform: scale(1.1);
         }
 
         .icon-circle {
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #f1f2f6, #e8e8f0);
+            background: #f1f2f6;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 40px;
-            border: 2px solid var(--accent-pink);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .gift-item:hover .icon-circle {
-            background: linear-gradient(135deg, #ffb7b2, #ff8b94);
-            transform: rotate(10deg);
+            font-size: 36px;
+            border: 2px dashed var(--accent-pink);
         }
 
         /* --- SUB-SCREENS (REVEALS) --- */
@@ -375,60 +317,31 @@
         .polaroid {
             background: white;
             padding: 15px 15px 40px 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
             border: 1px solid #e1e8ed;
             transform: rotate(-3deg);
-            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
-            100% { transform: rotate(-3deg); opacity: 1; }
         }
 
         .photo-slot {
             width: 220px;
             height: 240px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: #e1e8ed;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 14px;
-            color: white;
-            overflow: hidden;
-        }
-
-        .photo-slot img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            color: #777;
         }
 
         .letter-box {
-            background: linear-gradient(135deg, #fff9db, #fff3cd);
+            background: #fff9db;
             padding: 30px;
             border-radius: 8px;
             border-left: 5px solid #ffd43b;
             max-width: 450px;
-            line-height: 1.8;
+            line-height: 1.6;
             text-align: left;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            animation: slideRight 0.4s ease-out;
-        }
-
-        @keyframes slideRight {
-            from { transform: translateX(-30px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .letter-box p {
-            margin: 10px 0;
-            color: #333;
-        }
-
-        .letter-box strong {
-            color: var(--purple);
-            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
         .video-container {
@@ -438,36 +351,15 @@
             background: #000;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
         .back-btn {
             position: absolute;
             bottom: 30px;
-            background: var(--purple);
+            background: #a29bfe;
         }
-        .back-btn:hover { background: #5f4fd1; }
+        .back-btn:hover { background: #6c5ce7; }
 
-        /* Responsive */
-        @media (max-width: 600px) {
-            .window-frame {
-                height: auto;
-                min-height: 100vh;
-            }
-            .screen {
-                padding: 30px 20px;
-            }
-            .passcode-container {
-                flex-direction: column;
-                gap: 30px;
-            }
-            .gift-grid {
-                gap: 30px;
-            }
-            .menu-title {
-                font-size: 20px;
-            }
-        }
     </style>
 </head>
 <body>
@@ -481,12 +373,11 @@
             </div>
         </div>
 
-        <!-- SCREEN 1: PASSCODE -->
         <div class="screen active" id="screen-code">
             <div class="passcode-container">
                 <div class="decor-side">
-                    <div class="snoopy-placeholder">🎈</div>
-                    <h2 style="font-size: 18px; margin-top: 5px; color: var(--purple);">Unlock Your Gift!</h2>
+                    <div class="snoopy-placeholder"></div>
+                    <h2 style="font-size: 18px; margin-top: 5px;">Unlock Your Gift!</h2>
                 </div>
                 <div class="keypad-side">
                     <div class="slots">
@@ -513,9 +404,8 @@
             </div>
         </div>
 
-        <!-- SCREEN 2: CAKE -->
         <div class="screen cake-screen" id="screen-cake">
-            <h1 class="cake-title" id="cake-title">Make a Wish! 🎂</h1>
+            <h1 id="cake-title">Make a Wish! 🎂</h1>
             <div class="cake-container">
                 <div class="candles-row">
                     <div class="candle"><div class="flame" id="flame1"></div></div>
@@ -524,73 +414,57 @@
                 </div>
                 <div class="cake-layer"></div>
             </div>
-            <button class="btn" id="blow-btn" onclick="blowCandles()">BLOW 💨</button>
+            <button class="btn" id="blow-btn" onclick="blowCandles()">BLOW</button>
         </div>
 
-        <!-- SCREEN 3: MENU -->
         <div class="screen menu-screen" id="screen-menu">
             <h2 class="menu-title">These are for you. Choose one:</h2>
             <div class="gift-grid">
                 <div class="gift-item" onclick="showReveal('reveal-photo')">
                     <div class="icon-circle">📷</div>
-                    <span style="font-weight: 500; color: var(--text-color);">Your Picture</span>
+                    <span>Your Picture</span>
                 </div>
                 <div class="gift-item" onclick="showReveal('reveal-letter')">
                     <div class="icon-circle">✉️</div>
-                    <span style="font-weight: 500; color: var(--text-color);">A Note</span>
+                    <span>A Note</span>
                 </div>
                 <div class="gift-item" onclick="showReveal('reveal-music')">
                     <div class="icon-circle">🎵</div>
-                    <span style="font-weight: 500; color: var(--text-color);">Our Song</span>
+                    <span>Our Song</span>
                 </div>
             </div>
         </div>
 
-        <!-- REVEAL 1: PHOTO -->
         <div class="screen reveal-screen" id="reveal-photo">
             <div class="polaroid">
                 <div class="photo-slot">
-                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=500&fit=crop" alt="Birthday celebration" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    <img src="https://via.placeholder.com/220x240" alt="Us" style="width:100%; height:100%; object-fit:cover; display:block;">
                 </div>
             </div>
-            <p style="color: var(--text-color); margin-top: 15px; font-size: 14px;">💕 Replace with your favorite photo! 💕</p>
-            <button class="btn back-btn" onclick="showMenu()">← Go Back</button>
+            <button class="btn back-btn" onclick="showMenu()">Go Back</button>
         </div>
 
-        <!-- REVEAL 2: LETTER -->
         <div class="screen reveal-screen" id="reveal-letter">
             <div class="letter-box">
-                <p><strong>Happy Birthday! 🎉</strong></p><br>
-                <p>I wanted to make something special just for you to show how much you mean to me. Thank you for being the most amazing person in my life and for always supporting me through everything.</p><br>
-                <p>You deserve all the happiness in the world. Here's to celebrating you today and every day! You make my life brighter just by being in it.</p><br>
-                <p>With all my love,<br><strong>❤️ Your Special Someone</strong></p>
+                <p><strong>Happy Birthday!</strong></p><br>
+                <p>I wanted to make something unique just for you to show how much you mean to me. Thank you for being the most amazing person in my life and for always supporting me. Here is to celebrating you today and always! ❤️</p>
             </div>
-            <button class="btn back-btn" onclick="showMenu()">← Go Back</button>
+            <button class="btn back-btn" onclick="showMenu()">Go Back</button>
         </div>
 
-        <!-- REVEAL 3: MUSIC -->
         <div class="screen reveal-screen" id="reveal-music">
-            <h3 style="color: var(--purple); margin-bottom: 15px;">🎵 Our Song 🎵</h3>
             <div class="video-container">
                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/uKVp-gt8w_Y?autoplay=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <button class="btn back-btn" onclick="showMenu()">← Go Back</button>
+            <button class="btn back-btn" onclick="showMenu()">Go Back</button>
         </div>
 
     </div>
 
     <script>
-        // ===== CONFIGURATION =====
-        // CHANGE THESE VALUES TO CUSTOMIZE YOUR GIFT:
+        // --- CONFIGURATION ---
+        const CORRECT_CODE = "1234"; // <-- Change this to any 4-digit code you want!
         
-        const CORRECT_CODE = "1234"; // Change to your desired 4-digit code
-        const BIRTHDAY_NAME = "My Love"; // Change to recipient's name
-        const CUSTOM_MESSAGE = "I wanted to make something special just for you to show how much you mean to me. Thank you for being the most amazing person in my life and for always supporting me through everything.\n\nYou deserve all the happiness in the world. Here's to celebrating you today and every day! You make my life brighter just by being in it.";
-        const PHOTO_URL = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=500&fit=crop"; // Change to your photo URL
-        const MUSIC_VIDEO_ID = "uKVp-gt8w_Y"; // Change to your YouTube video ID
-        
-        // ===== END CONFIGURATION =====
-
         let currentCode = "";
 
         function navigateTo(screenId) {
@@ -610,7 +484,7 @@
                     if (currentCode === CORRECT_CODE) {
                         navigateTo('screen-cake');
                     } else {
-                        alert("Wrong code! Try again. 🔐");
+                        alert("Wrong code! try again. (Hint: check the code configuration in the script tag)");
                         clearKeys();
                     }
                 }, 300);
@@ -626,47 +500,24 @@
             for (let i = 0; i < 4; i++) {
                 const slot = document.getElementById(`slot-${i}`);
                 if (i < currentCode.length) {
-                    slot.innerText = "•";
-                    slot.classList.add('filled');
+                    slot.innerText = "*"; // Mimics password masking from the video
                 } else {
                     slot.innerText = "";
-                    slot.classList.remove('filled');
                 }
             }
         }
 
         // --- CAKE LOGIC ---
         function blowCandles() {
-            // Blow out flames
-            document.getElementById('flame1').classList.add('blown');
-            document.getElementById('flame2').classList.add('blown');
-            document.getElementById('flame3').classList.add('blown');
+            document.getElementById('flame1').style.display = 'none';
+            document.getElementById('flame2').style.display = 'none';
+            document.getElementById('flame3').style.display = 'none';
             
-            // Update title
-            document.getElementById('cake-title').innerText = `Happy Birthday ${BIRTHDAY_NAME}! 🎉`;
+            document.getElementById('cake-title').innerText = "Happy Birthday My Love! 🎉";
             
-            // Create confetti
-            createConfetti();
-            
-            // Update button
             const blowBtn = document.getElementById('blow-btn');
-            blowBtn.innerText = "Next 🎁";
+            blowBtn.innerText = "Next";
             blowBtn.setAttribute('onclick', "navigateTo('screen-menu')");
-        }
-
-        function createConfetti() {
-            const colors = ['#ffb703', '#ff8b94', '#6c5ce7', '#27c93f', '#ffd43b'];
-            for (let i = 0; i < 50; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + '%';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.animationDelay = Math.random() * 0.3 + 's';
-                confetti.style.animationDuration = (2 + Math.random() * 1) + 's';
-                document.body.appendChild(confetti);
-                
-                setTimeout(() => confetti.remove(), 3500);
-            }
         }
 
         // --- MENU LOGIC ---
@@ -677,19 +528,6 @@
         function showMenu() {
             navigateTo('screen-menu');
         }
-
-        // Initialize with custom values
-        window.addEventListener('DOMContentLoaded', function() {
-            // Update photo
-            const photoImg = document.querySelector('#reveal-photo .photo-slot img');
-            if (photoImg) photoImg.src = PHOTO_URL;
-            
-            // Update music video
-            const videoIframe = document.querySelector('#reveal-music iframe');
-            if (videoIframe) {
-                videoIframe.src = `https://www.youtube.com/embed/${MUSIC_VIDEO_ID}?autoplay=0`;
-            }
-        });
     </script>
 </body>
 </html>
